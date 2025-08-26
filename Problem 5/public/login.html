@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Portal - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="portal-logo">👤</div>
+                <h1>Employee Portal</h1>
+                <p class="login-subtitle">Access your profile and manage leaves</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                
+                <div class="form-group">
+                    <label for="empId">
+                        <span class="input-icon">🆔</span>
+                        Employee ID
+                    </label>
+                    <input type="text" id="empId" name="empId" required placeholder="Enter your Employee ID">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <span class="input-icon">🔒</span>
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="btn btn-login" id="loginBtn">
+                    <span>Sign In</span>
+                    <span>→</span>
+                </button>
+            </form>
+            
+            <div class="login-info">
+                <h3>Demo Credentials</h3>
+                <div class="credentials-box">
+                    <div class="credential-item">
+                        <span>Employee ID:</span>
+                        <code>EMP001</code>
+                    </div>
+                    <div class="credential-item">
+                        <span>Password:</span>
+                        <code>password123</code>
+                    </div>
+                </div>
+                <div class="credentials-box">
+                    <div class="credential-item">
+                        <span>Employee ID:</span>
+                        <code>EMP002</code>
+                    </div>
+                    <div class="credential-item">
+                        <span>Password:</span>
+                        <code>password123</code>
+                    </div>
+                </div>
+                
+                <div class="features-list">
+                    <h4>Portal Features</h4>
+                    <ul>
+                        <li>📋 View Employee Profile</li>
+                        <li>📝 Apply for Leave</li>
+                        <li>📊 Track Leave Status</li>
+                        <li>🔐 JWT Authentication</li>
+                    </ul>
+                </div>
+                
+                <button id="setupDemo" class="btn btn-outline" style="width: 100%; margin-top: 15px;">
+                    Setup Demo Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const empId = document.getElementById('empId').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span>Signing in...</span><span>⏳</span>';
+            errorMessage.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ empId, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store token and employee data
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('employee', JSON.stringify(data.employee));
+                    
+                    // Redirect to profile page
+                    window.location.href = '/profile';
+                } else {
+                    errorMessage.textContent = data.message;
+                    errorMessage.style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMessage.textContent = 'Network error. Please try again.';
+                errorMessage.style.display = 'flex';
+            } finally {
+                // Reset button state
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span>Sign In</span><span>→</span>';
+            }
+        });
+        
+        // Setup demo data
+        document.getElementById('setupDemo').addEventListener('click', async () => {
+            const btn = document.getElementById('setupDemo');
+            btn.disabled = true;
+            btn.textContent = 'Setting up...';
+            
+            try {
+                const response = await fetch('/api/demo-setup', {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Demo data setup complete! You can now login with the provided credentials.');
+                } else {
+                    alert('Error setting up demo data: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Demo setup error:', error);
+                alert('Network error while setting up demo data.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Setup Demo Data';
+            }
+        });
+        
+        // Check if already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = '/profile';
+        }
+    </script>
+</body>
+</html>

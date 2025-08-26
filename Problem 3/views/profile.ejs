@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Redis Session App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <header class="profile-header">
+                <div class="header-content">
+                    <div class="redis-logo">🔴</div>
+                    <h1>User Profile</h1>
+                </div>
+                <nav class="profile-nav">
+                    <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                    <form action="/logout" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-danger">Logout</button>
+                    </form>
+                </nav>
+            </header>
+            
+            <div class="profile-content">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <div class="avatar-placeholder redis-avatar">
+                            <%= user.username.charAt(0).toUpperCase() %>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <h2><%= user.username %></h2>
+                        <p class="profile-email"><%= user.email %></p>
+                        
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <span class="label">User ID:</span>
+                                <span class="value"><%= user.id %></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Account Type:</span>
+                                <span class="value"><%= user.username === 'admin' ? 'Administrator' : user.username === 'redis' ? 'Redis User' : 'Standard User' %></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Login Time:</span>
+                                <span class="value"><%= new Date(loginTime).toLocaleString() %></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Session Store:</span>
+                                <span class="value redis-badge">🔴 Redis</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Status:</span>
+                                <span class="value status-active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <h3>Account Actions</h3>
+                    <div class="action-grid">
+                        <a href="/dashboard" class="action-item">
+                            <strong>Dashboard</strong>
+                            <span>View your main dashboard</span>
+                        </a>
+                        <a href="/redis-info" class="action-item redis-action">
+                            <strong>🔴 Redis Info</strong>
+                            <span>View Redis server details</span>
+                        </a>
+                        <a href="/session-info" class="action-item" target="_blank">
+                            <strong>Session Details</strong>
+                            <span>View session JSON data</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="redis-benefits">
+                    <h3>Why Redis for Sessions?</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">⚡</div>
+                            <div class="benefit-content">
+                                <strong>Lightning Fast</strong>
+                                <span>In-memory storage provides millisecond response times</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🔄</div>
+                            <div class="benefit-content">
+                                <strong>Scalable</strong>
+                                <span>Multiple servers can share the same Redis instance</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">💾</div>
+                            <div class="benefit-content">
+                                <strong>Persistent</strong>
+                                <span>Sessions survive server restarts and deployments</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🕒</div>
+                            <div class="benefit-content">
+                                <strong>Auto Cleanup</strong>
+                                <span>Built-in TTL automatically removes expired sessions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

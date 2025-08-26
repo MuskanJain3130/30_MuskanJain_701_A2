@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Utility Dashboard - Problem 6</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌐 API Utility Dashboard</h1>
+            <p>Demonstrating Frontend & Backend API Integrations</p>
+            <div class="api-indicator">
+                <span class="indicator backend">Backend APIs</span>
+                <span class="indicator frontend">Frontend APIs</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Weather Widget (Backend API) -->
+            <div class="widget weather-widget">
+                <div class="widget-header">
+                    <h3>🌤️ Weather Information</h3>
+                    <span class="api-badge backend">Backend API</span>
+                </div>
+                <div class="widget-content">
+                    <div class="input-group">
+                        <input type="text" id="cityInput" placeholder="Enter city name" value="Mumbai">
+                        <button id="weatherBtn" class="btn primary">Get Weather</button>
+                    </div>
+                    <div id="weatherResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading weather data...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote Widget (Backend API) -->
+            <div class="widget quote-widget">
+                <div class="widget-header">
+                    <h3>💭 Daily Quote</h3>
+                    <span class="api-badge backend">Backend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="quoteBtn" class="btn primary">Get Random Quote</button>
+                    <div id="quoteResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading quote...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Country Info Widget (Backend API) -->
+            <div class="widget country-widget">
+                <div class="widget-header">
+                    <h3>🌍 Country Information</h3>
+                    <span class="api-badge backend">Backend API</span>
+                </div>
+                <div class="widget-content">
+                    <div class="input-group">
+                        <input type="text" id="countryInput" placeholder="Enter country name" value="India">
+                        <button id="countryBtn" class="btn primary">Get Info</button>
+                    </div>
+                    <div id="countryResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading country data...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Random User Widget (Backend API) -->
+            <div class="widget user-widget">
+                <div class="widget-header">
+                    <h3>👤 Random User</h3>
+                    <span class="api-badge backend">Backend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="userBtn" class="btn primary">Generate User</button>
+                    <div id="userResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading user data...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cryptocurrency Widget (Frontend API) -->
+            <div class="widget crypto-widget">
+                <div class="widget-header">
+                    <h3>₿ Cryptocurrency Prices</h3>
+                    <span class="api-badge frontend">Frontend API</span>
+                </div>
+                <div class="widget-content">
+                    <div class="input-group">
+                        <select id="cryptoSelect">
+                            <option value="BTC">Bitcoin (BTC)</option>
+                            <option value="ETH">Ethereum (ETH)</option>
+                            <option value="LTC">Litecoin (LTC)</option>
+                        </select>
+                        <button id="cryptoBtn" class="btn primary">Get Prices</button>
+                    </div>
+                    <div id="cryptoResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading crypto data...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dog Images Widget (Frontend API) -->
+            <div class="widget dog-widget">
+                <div class="widget-header">
+                    <h3>🐕 Random Dog Images</h3>
+                    <span class="api-badge frontend">Frontend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="dogBtn" class="btn primary">Get Dog Image</button>
+                    <div id="dogResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading dog image...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cat Facts Widget (Backend API) -->
+            <div class="widget cat-widget">
+                <div class="widget-header">
+                    <h3>🐱 Cat Facts</h3>
+                    <span class="api-badge backend">Backend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="catBtn" class="btn primary">Get Cat Fact</button>
+                    <div id="catResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading cat fact...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IP Information Widget (Backend API) -->
+            <div class="widget ip-widget">
+                <div class="widget-header">
+                    <h3>🌐 IP Geolocation</h3>
+                    <span class="api-badge backend">Backend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="ipBtn" class="btn primary">Get My IP Info</button>
+                    <div id="ipResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading IP data...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JSON Posts Widget (Frontend API) -->
+            <div class="widget posts-widget">
+                <div class="widget-header">
+                    <h3>📝 Sample Posts</h3>
+                    <span class="api-badge frontend">Frontend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="postsBtn" class="btn primary">Load Posts</button>
+                    <div id="postsResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading posts...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Widget (Frontend API) -->
+            <div class="widget activity-widget">
+                <div class="widget-header">
+                    <h3>🎯 Activity Suggestion</h3>
+                    <span class="api-badge frontend">Frontend API</span>
+                </div>
+                <div class="widget-content">
+                    <button id="activityBtn" class="btn primary">Get Activity</button>
+                    <div id="activityResult" class="result-container">
+                        <div class="loading" style="display: none;">Loading activity...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Status Widget -->
+            <div class="widget status-widget">
+                <div class="widget-header">
+                    <h3>📊 API Status</h3>
+                    <span class="api-badge system">System</span>
+                </div>
+                <div class="widget-content">
+                    <button id="statusBtn" class="btn primary">Check Status</button>
+                    <div id="statusResult" class="result-container">
+                        <div class="loading" style="display: none;">Checking status...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test All APIs Widget -->
+            <div class="widget test-widget">
+                <div class="widget-header">
+                    <h3>🧪 Test All APIs</h3>
+                    <span class="api-badge system">System</span>
+                </div>
+                <div class="widget-content">
+                    <button id="testBtn" class="btn primary">Test All APIs</button>
+                    <div id="testResult" class="result-container">
+                        <div class="loading" style="display: none;">Testing all APIs...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Problem 6: API Utility Dashboard | Demonstrating Frontend & Backend API Integrations</p>
+            <div class="api-count">
+                <span>Backend APIs: 6</span>
+                <span>Frontend APIs: 4</span>
+                <span>Total: 10 Free APIs</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

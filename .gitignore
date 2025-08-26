@@ -1,0 +1,111 @@
+# ===== 30_MuskanJain_701_A2 Full Stack Assignment =====
+
+# Node.js Dependencies (All Problems)
+node_modules/
+Problem*/node_modules/
+**/node_modules/
+
+# Environment Variables
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+*.env
+Problem*/.env*
+
+# File Uploads (Problem 1 & 7 have uploads/)
+uploads/
+Problem*/uploads/
+Problem 1/uploads/
+Problem 7/uploads/
+
+# Session Storage
+sessions/
+Problem*/sessions/
+
+# MongoDB Data (if any local db files)
+data/
+*.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Build directories
+build/
+dist/
+Problem*/build/
+Problem*/dist/
+
+# Temporary folders
+tmp/
+temp/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Package lock files (optional - uncomment if you want to exclude)
+# package-lock.json
+# yarn.lock
+
+# JWT Secrets and API Keys (if any)
+secrets/
+*.key
+*.pem
+
+# Cache files
+.cache/
+.parcel-cache/
+
+# IDE specific files
+.vscode/settings.json
+.idea/workspace.xml

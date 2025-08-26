@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Redis Session App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="redis-logo">🔴</div>
+                    <h1>Welcome, <%= user.username %>!</h1>
+                </div>
+                <form action="/logout" method="POST" class="logout-form">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="user-info">
+                    <h2>User Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>User ID:</strong>
+                            <span><%= user.id %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Username:</strong>
+                            <span><%= user.username %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Email:</strong>
+                            <span><%= user.email %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Login Time:</strong>
+                            <span><%= new Date(user.loginTime).toLocaleString() %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="session-info">
+                    <h2>Redis Session Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Session ID:</strong>
+                            <span class="session-id"><%= sessionId %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Session Storage:</strong>
+                            <span class="redis-badge">🔴 Redis In-Memory Store</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Status:</strong>
+                            <span class="status-active">Active</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Redis Key:</strong>
+                            <span class="redis-key">express-redis-session:<%= sessionId %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <h2>Actions</h2>
+                    <div class="action-buttons">
+                        <a href="/profile" class="btn btn-primary">View Profile</a>
+                        <a href="/redis-info" class="btn btn-redis">Redis Details</a>
+                        <a href="/session-info" class="btn btn-info" target="_blank">Session JSON</a>
+                        <form action="/logout" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger">Logout</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="redis-explanation">
+                    <h2>About Redis Session Store</h2>
+                    <p>This application uses <strong>Redis</strong> as an in-memory session store with the following benefits:</p>
+                    <ul>
+                        <li><strong>Performance:</strong> Lightning-fast in-memory storage</li>
+                        <li><strong>Scalability:</strong> Multiple servers can share the same Redis instance</li>
+                        <li><strong>Persistence:</strong> Sessions survive server restarts</li>
+                        <li><strong>TTL:</strong> Automatic session expiration after 24 hours</li>
+                        <li><strong>Clustering:</strong> Perfect for distributed applications</li>
+                    </ul>
+                    <div class="redis-vs-file">
+                        <h3>Redis vs File Sessions:</h3>
+                        <div class="comparison">
+                            <div class="redis-side">
+                                <h4>🔴 Redis</h4>
+                                <ul>
+                                    <li>In-memory (faster)</li>
+                                    <li>Scalable across servers</li>
+                                    <li>Built-in TTL</li>
+                                    <li>Network accessible</li>
+                                </ul>
+                            </div>
+                            <div class="file-side">
+                                <h4>📁 Files</h4>
+                                <ul>
+                                    <li>Disk-based (slower)</li>
+                                    <li>Single server only</li>
+                                    <li>Manual cleanup</li>
+                                    <li>Local filesystem</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

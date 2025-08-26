@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Redis Session App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-form">
+            <div class="redis-logo">🔴</div>
+            <h1>Redis Login</h1>
+            <p class="subtitle">Express Login with Redis Session Store</p>
+            
+            <% if (error) { %>
+                <div class="error-message">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+            
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Login with Redis</button>
+            </form>
+            
+            <div class="demo-credentials">
+                <h3>Demo Credentials:</h3>
+                <div class="credentials">
+                    <div class="credential-item">
+                        <strong>Admin:</strong> username: <code>admin</code>, password: <code>admin123</code>
+                    </div>
+                    <div class="credential-item">
+                        <strong>User:</strong> username: <code>user</code>, password: <code>user123</code>
+                    </div>
+                    <div class="credential-item">
+                        <strong>Redis User:</strong> username: <code>redis</code>, password: <code>redis123</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="redis-status" id="redis-status">
+                <p>Checking Redis connection...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check Redis status
+        fetch('/redis-status')
+            .then(response => response.json())
+            .then(data => {
+                const statusDiv = document.getElementById('redis-status');
+                if (data.connected) {
+                    statusDiv.innerHTML = '<p class="status-connected">✅ Redis Connected</p>';
+                } else {
+                    statusDiv.innerHTML = '<p class="status-disconnected">❌ Redis Disconnected</p>';
+                }
+            })
+            .catch(error => {
+                const statusDiv = document.getElementById('redis-status');
+                statusDiv.innerHTML = '<p class="status-error">⚠️ Cannot check Redis status</p>';
+            });
+    </script>
+</body>
+</html>

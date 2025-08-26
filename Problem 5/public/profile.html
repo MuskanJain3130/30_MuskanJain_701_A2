@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile - Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="main-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">👤</span>
+                <span>Employee Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="employee-info">
+                <span class="employee-name" id="headerEmployeeName">Loading...</span>
+                <button class="btn btn-logout" onclick="logout()">
+                    <span>🚪</span>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link active">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/leaves" class="nav-link">
+                        <span class="nav-icon">📝</span>
+                        <span>Leave Management</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <div>
+                    <h1>Employee Profile</h1>
+                    <p>View your personal and professional information</p>
+                </div>
+            </div>
+
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Loading profile...</p>
+            </div>
+
+            <div class="profile-container" id="profileContainer" style="display: none;">
+                <div class="profile-sidebar">
+                    <div class="employee-avatar-large" id="profileAvatar">JD</div>
+                    <h2 id="profileName">John Doe</h2>
+                    <p id="profilePosition">Software Developer</p>
+                    <div class="status-badge status-active" id="profileStatus">Active</div>
+                </div>
+
+                <div class="profile-main">
+                    <div class="profile-info">
+                        <div class="info-section">
+                            <h3>Personal Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">Employee ID</div>
+                                    <div class="info-value" id="empId">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Full Name</div>
+                                    <div class="info-value" id="fullName">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Email Address</div>
+                                    <div class="info-value" id="email">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Phone Number</div>
+                                    <div class="info-value" id="phone">-</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>Professional Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">Department</div>
+                                    <div class="info-value" id="department">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Position</div>
+                                    <div class="info-value" id="position">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Join Date</div>
+                                    <div class="info-value" id="joinDate">-</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Status</div>
+                                    <div class="info-value" id="status">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h2>Quick Actions</h2>
+                        <div class="action-buttons">
+                            <a href="/leaves" class="action-btn">
+                                <div class="action-icon">📝</div>
+                                <div>Apply for Leave</div>
+                            </a>
+                            <a href="/leaves?tab=history" class="action-btn">
+                                <div class="action-icon">📊</div>
+                                <div>Leave History</div>
+                            </a>
+                            <a href="#" onclick="refreshProfile()" class="action-btn">
+                                <div class="action-icon">🔄</div>
+                                <div>Refresh Profile</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span>⚠️</span>
+                <span id="errorText">Error loading profile</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Check authentication
+        checkAuth();
+
+        let employeeData = null;
+
+        // Load profile data
+        async function loadProfile() {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const profileContainer = document.getElementById('profileContainer');
+            const errorMessage = document.getElementById('errorMessage');
+
+            try {
+                loadingSpinner.style.display = 'flex';
+                profileContainer.style.display = 'none';
+                errorMessage.style.display = 'none';
+
+                const response = await fetch('/api/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    employeeData = data.employee;
+                    displayProfile(employeeData);
+                    profileContainer.style.display = 'block';
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Profile load error:', error);
+                document.getElementById('errorText').textContent = error.message || 'Failed to load profile';
+                errorMessage.style.display = 'flex';
+            } finally {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // Display profile data
+        function displayProfile(employee) {
+            // Header
+            document.getElementById('headerEmployeeName').textContent = employee.name;
+
+            // Profile sidebar
+            const initials = employee.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('profileAvatar').textContent = initials;
+            document.getElementById('profileName').textContent = employee.name;
+            document.getElementById('profilePosition').textContent = employee.position;
+            
+            const statusBadge = document.getElementById('profileStatus');
+            statusBadge.textContent = employee.status.charAt(0).toUpperCase() + employee.status.slice(1);
+            statusBadge.className = `status-badge status-${employee.status}`;
+
+            // Profile details
+            document.getElementById('empId').textContent = employee.empId;
+            document.getElementById('fullName').textContent = employee.name;
+            document.getElementById('email').textContent = employee.email;
+            document.getElementById('phone').textContent = employee.phone || 'Not provided';
+            document.getElementById('department').textContent = employee.department;
+            document.getElementById('position').textContent = employee.position;
+            document.getElementById('joinDate').textContent = new Date(employee.joinDate).toLocaleDateString();
+            document.getElementById('status').textContent = employee.status.charAt(0).toUpperCase() + employee.status.slice(1);
+        }
+
+        // Refresh profile
+        async function refreshProfile() {
+            await loadProfile();
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('employee');
+                window.location.href = '/';
+            }
+        }
+
+        // Load profile on page load
+        document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>

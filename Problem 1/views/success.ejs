@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Registration Successful!</h1>
+        <p class="success-message">Your registration has been completed successfully. Here are your details:</p>
+        
+        <div class="user-data-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Username</strong></td>
+                        <td><%= userData.username %></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email</strong></td>
+                        <td><%= userData.email %></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gender</strong></td>
+                        <td><%= userData.gender.charAt(0).toUpperCase() + userData.gender.slice(1) %></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hobbies</strong></td>
+                        <td>
+                            <ul class="hobbies-list">
+                                <% userData.hobbies.forEach(hobby => { %>
+                                    <li><%= hobby %></li>
+                                <% }); %>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Profile Picture</strong></td>
+                        <td>
+                            <% if (userData.profilePic) { %>
+                                <div class="image-container">
+                                    <img src="/uploads/<%= userData.profilePic.filename %>" alt="Profile Picture" class="profile-image">
+                                    <br>
+                                    <a href="/download/<%= userData.profilePic.filename %>" class="download-link">
+                                        📥 Download Profile Picture
+                                    </a>
+                                </div>
+                            <% } else { %>
+                                No profile picture uploaded
+                            <% } %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Other Pictures</strong></td>
+                        <td>
+                            <% if (userData.otherPics && userData.otherPics.length > 0) { %>
+                                <div class="other-images-container">
+                                    <% userData.otherPics.forEach((pic, index) => { %>
+                                        <div class="image-item">
+                                            <img src="/uploads/<%= pic.filename %>" alt="Other Picture <%= index + 1 %>" class="other-image">
+                                            <br>
+                                            <a href="/download/<%= pic.filename %>" class="download-link">
+                                                📥 Download Picture <%= index + 1 %>
+                                            </a>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            <% } else { %>
+                                No additional pictures uploaded
+                            <% } %>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/" class="btn btn-primary">Register Another User</a>
+            <% if (userData.profilePic || (userData.otherPics && userData.otherPics.length > 0)) { %>
+                <button onclick="downloadAllFiles()" class="btn btn-secondary">Download All Files</button>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Hidden data for JavaScript -->
+    <script type="application/json" id="download-data">
+        <%- JSON.stringify({
+            profilePic: userData.profilePic ? userData.profilePic.filename : null,
+            otherPics: userData.otherPics ? userData.otherPics.map(pic => pic.filename) : []
+        }) %>
+    </script>
+    
+    <script>
+        // Parse download data from hidden script tag
+        const downloadData = JSON.parse(document.getElementById('download-data').textContent);
+        
+        function downloadAllFiles() {
+            let delay = 0;
+            
+            // Download profile picture first
+            if (downloadData.profilePic) {
+                setTimeout(() => {
+                    window.open('/download/' + downloadData.profilePic, '_blank');
+                }, delay);
+                delay += 500;
+            }
+            
+            // Download other pictures with staggered timing
+            downloadData.otherPics.forEach(filename => {
+                setTimeout(() => {
+                    window.open('/download/' + filename, '_blank');
+                }, delay);
+                delay += 500;
+            });
+        }
+    </script>
+</body>
+</html>

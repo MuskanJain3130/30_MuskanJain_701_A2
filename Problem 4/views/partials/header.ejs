@@ -1,0 +1,19 @@
+<div class="main-header">
+    <div class="header-left">
+        <div class="logo">
+            <span class="logo-icon">🏢</span>
+            <span>ERP Admin Panel</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="admin-info">
+            <span class="admin-name">Welcome, <%= admin.username %></span>
+            <form action="/logout" method="POST" style="display: inline;">
+                <button type="submit" class="btn btn-logout">
+                    <span>🚪</span>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

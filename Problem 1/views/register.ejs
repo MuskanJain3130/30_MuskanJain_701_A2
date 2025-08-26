@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Form</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User Registration Form</h1>
+        
+        <!-- Display validation errors -->
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-container">
+                <h3>Please fix the following errors:</h3>
+                <ul class="error-list">
+                    <% errors.forEach(error => { %>
+                        <li><%= error.msg %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        <% } %>
+        
+        <form action="/register" method="POST" enctype="multipart/form-data" class="registration-form">
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    value="<%= formData.username || '' %>"
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
+            
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    value="<%= formData.email || '' %>"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+            
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Enter your password"
+                    required
+                >
+                <small>Password must be at least 6 characters with uppercase, lowercase, and number</small>
+            </div>
+            
+            <!-- Confirm Password Field -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    placeholder="Confirm your password"
+                    required
+                >
+            </div>
+            
+            <!-- Gender Field (Radio Buttons) -->
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input 
+                            type="radio" 
+                            name="gender" 
+                            value="male" 
+                            <%= (formData.gender === 'male') ? 'checked' : '' %>
+                        >
+                        Male
+                    </label>
+                    <label class="radio-label">
+                        <input 
+                            type="radio" 
+                            name="gender" 
+                            value="female" 
+                            <%= (formData.gender === 'female') ? 'checked' : '' %>
+                        >
+                        Female
+                    </label>
+                    <label class="radio-label">
+                        <input 
+                            type="radio" 
+                            name="gender" 
+                            value="other" 
+                            <%= (formData.gender === 'other') ? 'checked' : '' %>
+                        >
+                        Other
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Hobbies Field (Checkboxes) -->
+            <div class="form-group">
+                <label>Hobbies:</label>
+                <div class="checkbox-group">
+                    <% 
+                    const hobbiesList = ['Reading', 'Writing', 'Sports', 'Music', 'Dancing', 'Cooking', 'Traveling', 'Photography'];
+                    const selectedHobbies = formData.hobbies || [];
+                    %>
+                    <% hobbiesList.forEach(hobby => { %>
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                name="hobbies" 
+                                value="<%= hobby %>"
+                                <%= selectedHobbies.includes(hobby) ? 'checked' : '' %>
+                            >
+                            <%= hobby %>
+                        </label>
+                    <% }); %>
+                </div>
+            </div>
+            
+            <!-- Profile Picture Upload (Single File) -->
+            <div class="form-group">
+                <label for="profilePic">Profile Picture:</label>
+                <input 
+                    type="file" 
+                    id="profilePic" 
+                    name="profilePic" 
+                    accept="image/*"
+                    required
+                >
+                <small>Upload a profile picture (JPG, PNG, GIF - Max 5MB)</small>
+            </div>
+            
+            <!-- Other Pictures Upload (Multiple Files) -->
+            <div class="form-group">
+                <label for="otherPics">Other Pictures:</label>
+                <input 
+                    type="file" 
+                    id="otherPics" 
+                    name="otherPics" 
+                    accept="image/*"
+                    multiple
+                >
+                <small>Upload additional pictures (Max 5 files, 5MB each)</small>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Register</button>
+                <button type="reset" class="reset-btn">Reset Form</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

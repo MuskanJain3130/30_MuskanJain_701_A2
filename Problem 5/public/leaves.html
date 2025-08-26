@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - Employee Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="main-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">👤</span>
+                <span>Employee Portal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="employee-info">
+                <span class="employee-name" id="headerEmployeeName">Loading...</span>
+                <button class="btn btn-logout" onclick="logout()">
+                    <span>🚪</span>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/leaves" class="nav-link active">
+                        <span class="nav-icon">📝</span>
+                        <span>Leave Management</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <div>
+                    <h1>Leave Management</h1>
+                    <p>Apply for leave and track your applications</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="showApplyForm()">
+                        <span>📝</span>
+                        Apply for Leave
+                    </button>
+                </div>
+            </div>
+
+            <!-- Leave Statistics -->
+            <div class="stats-grid" id="leaveStats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 id="totalLeaves">0</h3>
+                        <p>Total Applications</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <h3 id="pendingLeaves">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="approvedLeaves">0</h3>
+                        <p>Approved</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-content">
+                        <h3 id="rejectedLeaves">0</h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('apply')">Apply Leave</button>
+                <button class="tab-btn" onclick="switchTab('history')">Leave History</button>
+            </div>
+
+            <!-- Apply Leave Form -->
+            <div class="tab-content" id="applyTab">
+                <div class="form-container">
+                    <form id="leaveForm" class="leave-form">
+                        <div class="form-section">
+                            <h3>Leave Application</h3>
+                            <div id="leaveFormError" class="error-message" style="display: none;"></div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="leaveType">Leave Type</label>
+                                    <select id="leaveType" name="leaveType" required>
+                                        <option value="">Select Leave Type</option>
+                                        <option value="casual">Casual Leave</option>
+                                        <option value="sick">Sick Leave</option>
+                                        <option value="annual">Annual Leave</option>
+                                        <option value="maternity">Maternity Leave</option>
+                                        <option value="emergency">Emergency Leave</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="startDate">Start Date</label>
+                                    <input type="date" id="startDate" name="startDate" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="endDate">End Date</label>
+                                    <input type="date" id="endDate" name="endDate" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Total Days</label>
+                                    <div class="info-value" id="totalDays">0 days</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reason">Reason for Leave</label>
+                                <textarea id="reason" name="reason" required placeholder="Please provide a detailed reason for your leave application..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="submitLeaveBtn">
+                                    <span>📤</span>
+                                    Submit Application
+                                </button>
+                                <button type="reset" class="btn btn-secondary">
+                                    <span>🔄</span>
+                                    Reset Form
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Leave History -->
+            <div class="tab-content" id="historyTab" style="display: none;">
+                <div class="filters-section">
+                    <div class="filters-form">
+                        <div class="filter-group">
+                            <label for="statusFilter">Filter by Status</label>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <button class="btn btn-outline" onclick="loadLeaveHistory()">
+                                <span>🔍</span>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-spinner" id="historyLoadingSpinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Loading leave history...</p>
+                </div>
+
+                <div class="table-container" id="leaveHistoryContainer">
+                    <table class="employee-table" id="leaveHistoryTable">
+                        <thead>
+                            <tr>
+                                <th>Leave Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                                <th>Applied Date</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveHistoryBody">
+                            <!-- Leave history will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="emptyHistoryState" style="display: none;">
+                    <div class="empty-icon">📝</div>
+                    <h3>No Leave Applications</h3>
+                    <p>You haven't applied for any leaves yet.</p>
+                    <button class="btn btn-primary" onclick="switchTab('apply')">Apply for Leave</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Check authentication
+        checkAuth();
+
+        let currentTab = 'apply';
+
+        // Set employee name in header
+        const employee = JSON.parse(localStorage.getItem('employee') || '{}');
+        document.getElementById('headerEmployeeName').textContent = employee.name || 'Employee';
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startDate').min = today;
+        document.getElementById('endDate').min = today;
+
+        // Calculate total days when dates change
+        function calculateTotalDays() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (end >= start) {
+                    const timeDiff = end.getTime() - start.getTime();
+                    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+                    document.getElementById('totalDays').textContent = `${daysDiff} day${daysDiff > 1 ? 's' : ''}`;
+                } else {
+                    document.getElementById('totalDays').textContent = '0 days';
+                }
+            } else {
+                document.getElementById('totalDays').textContent = '0 days';
+            }
+        }
+
+        // Update end date minimum when start date changes
+        document.getElementById('startDate').addEventListener('change', function() {
+            document.getElementById('endDate').min = this.value;
+            calculateTotalDays();
+        });
+
+        document.getElementById('endDate').addEventListener('change', calculateTotalDays);
+
+        // Tab switching
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show/hide tab content
+            document.getElementById('applyTab').style.display = tabName === 'apply' ? 'block' : 'none';
+            document.getElementById('historyTab').style.display = tabName === 'history' ? 'block' : 'none';
+            
+            if (tabName === 'history') {
+                loadLeaveHistory();
+            }
+        }
+
+        // Show apply form
+        function showApplyForm() {
+            switchTab('apply');
+            document.querySelector('.tab-btn').click();
+        }
+
+        // Submit leave application
+        document.getElementById('leaveForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const leaveData = {
+                leaveType: formData.get('leaveType'),
+                startDate: formData.get('startDate'),
+                endDate: formData.get('endDate'),
+                reason: formData.get('reason')
+            };
+            
+            const submitBtn = document.getElementById('submitLeaveBtn');
+            const errorDiv = document.getElementById('leaveFormError');
+            
+            try {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span>⏳</span> Submitting...';
+                errorDiv.style.display = 'none';
+                
+                const response = await fetch('/api/leaves', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify(leaveData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Leave application submitted successfully!');
+                    document.getElementById('leaveForm').reset();
+                    document.getElementById('totalDays').textContent = '0 days';
+                    loadLeaveStats();
+                    switchTab('history');
+                } else {
+                    errorDiv.textContent = data.message;
+                    errorDiv.style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Leave submission error:', error);
+                errorDiv.textContent = 'Network error. Please try again.';
+                errorDiv.style.display = 'flex';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>📤</span> Submit Application';
+            }
+        });
+
+        // Load leave statistics
+        async function loadLeaveStats() {
+            try {
+                const response = await fetch('/api/leaves/stats', {
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.stats;
+                    document.getElementById('totalLeaves').textContent = stats.total;
+                    document.getElementById('pendingLeaves').textContent = stats.pending;
+                    document.getElementById('approvedLeaves').textContent = stats.approved;
+                    document.getElementById('rejectedLeaves').textContent = stats.rejected;
+                }
+            } catch (error) {
+                console.error('Stats load error:', error);
+            }
+        }
+
+        // Load leave history
+        async function loadLeaveHistory() {
+            const loadingSpinner = document.getElementById('historyLoadingSpinner');
+            const tableContainer = document.getElementById('leaveHistoryContainer');
+            const emptyState = document.getElementById('emptyHistoryState');
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            try {
+                loadingSpinner.style.display = 'flex';
+                tableContainer.style.display = 'none';
+                emptyState.style.display = 'none';
+                
+                const url = `/api/leaves?status=${statusFilter}&limit=50`;
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const leaves = data.leaves;
+                    
+                    if (leaves.length === 0) {
+                        emptyState.style.display = 'block';
+                    } else {
+                        displayLeaveHistory(leaves);
+                        tableContainer.style.display = 'block';
+                    }
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Leave history error:', error);
+                emptyState.style.display = 'block';
+                document.querySelector('.empty-state h3').textContent = 'Error Loading History';
+                document.querySelector('.empty-state p').textContent = error.message;
+            } finally {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // Display leave history
+        function displayLeaveHistory(leaves) {
+            const tbody = document.getElementById('leaveHistoryBody');
+            tbody.innerHTML = '';
+            
+            leaves.forEach(leave => {
+                const row = document.createElement('tr');
+                
+                const statusClass = `status-${leave.status}`;
+                const statusText = leave.status.charAt(0).toUpperCase() + leave.status.slice(1);
+                
+                row.innerHTML = `
+                    <td>${leave.leaveType.charAt(0).toUpperCase() + leave.leaveType.slice(1)}</td>
+                    <td>${new Date(leave.startDate).toLocaleDateString()}</td>
+                    <td>${new Date(leave.endDate).toLocaleDateString()}</td>
+                    <td>${leave.totalDays}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>${new Date(leave.appliedDate).toLocaleDateString()}</td>
+                    <td class="reason-cell" title="${leave.reason}">${leave.reason.substring(0, 50)}${leave.reason.length > 50 ? '...' : ''}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Status filter change
+        document.getElementById('statusFilter').addEventListener('change', loadLeaveHistory);
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('employee');
+                window.location.href = '/';
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLeaveStats();
+            
+            // Check URL parameters for tab
+            const urlParams = new URLSearchParams(window.location.search);
+            const tab = urlParams.get('tab');
+            if (tab === 'history') {
+                switchTab('history');
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.querySelectorAll('.tab-btn')[0].classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

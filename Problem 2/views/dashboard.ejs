@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Express Session App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <header class="dashboard-header">
+                <h1>Welcome, <%= user.username %>!</h1>
+                <form action="/logout" method="POST" class="logout-form">
+                    <button type="submit" class="btn btn-secondary">Logout</button>
+                </form>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="user-info">
+                    <h2>User Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>User ID:</strong>
+                            <span><%= user.id %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Username:</strong>
+                            <span><%= user.username %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Email:</strong>
+                            <span><%= user.email %></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="session-info">
+                    <h2>Session Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Session ID:</strong>
+                            <span class="session-id"><%= sessionId %></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Session Storage:</strong>
+                            <span>File-based session store</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Status:</strong>
+                            <span class="status-active">Active</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <h2>Actions</h2>
+                    <div class="action-buttons">
+                        <a href="/profile" class="btn btn-primary">View Profile</a>
+                        <a href="/session-info" class="btn btn-info" target="_blank">Session Details (JSON)</a>
+                        <form action="/logout" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger">Logout</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="session-explanation">
+                    <h2>About File Session Store</h2>
+                    <p>This application uses <strong>session-file-store</strong> to persist session data in files on the server. 
+                    Your session information is stored in the <code>./sessions</code> directory as a JSON file.</p>
+                    <ul>
+                        <li>Sessions are automatically cleaned up after 24 hours</li>
+                        <li>Session files are created when you log in</li>
+                        <li>Session files are deleted when you log out</li>
+                        <li>Each session has a unique ID for security</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
